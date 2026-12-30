@@ -1,0 +1,11 @@
+{
+  "name": "nan-yue-pronunciation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "msedge-tts": "^2.0.0",
+    "https-proxy-agent": "^7.0.0"
+  }
+}

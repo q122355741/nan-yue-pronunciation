@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南越口音越南語發音</title>
+<style>
+  :root{--bg:#0c1a14;--card:#12261c;--line:#1f3d2d;--text:#eef6f0;--muted:#9db8a8;--accent:#ff5a3c;--accent2:#2fbf71;--amber:#ffb020}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:30px;margin:8px 0 4px} h1 .r{color:var(--accent)}
+  .sub{color:var(--muted);line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+  textarea{width:100%;min-height:84px;font-size:24px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a1710;color:var(--text)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  button{border:1px solid var(--line);background:#183325;color:var(--text);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+  button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  button.big{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;padding:12px 26px;font-size:17px}
+  button:disabled{opacity:.5}
+  .syl{font-size:19px;padding:8px 14px}
+  .syl.playing{background:var(--accent2);color:#06280f;font-weight:700}
+  .status{color:var(--muted);margin-top:10px;min-height:22px}
+  .status.err{color:var(--amber)}
+  .phrase{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .phrase .vi{font-size:17px} .phrase .zh{color:var(--muted);font-size:14px}
+  .phrase .grow{flex:1}
+  select,input[type=search]{background:#0a1710;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:15px}
+  .score span{display:inline-block;margin:2px;padding:5px 10px;border-radius:8px;background:#183325}
+  .score .ok{background:#14532d} .score .near{background:#5b4300} .score .bad{background:#5b1a1a}
+  audio{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="r">南越口音</span>越南語發音</h1>
+  <div class="sub">貼上任何越南語單字、詞或句子，用南越（胡志明市一帶）的日常口音唸給你聽，語速隨你調。只播南越口音，生成失敗會明確報錯，絕不以北越替代。</div>
+
+  <section class="card">
+    <textarea id="text" placeholder="輸入越南語 Nhập tiếng Việt">Xin chào, bạn khỏe không?</textarea>
+    <div class="row" id="syllables"></div>
+    <div class="row">
+      <button id="vHoai" class="on">女聲 HoaiMy</button>
+      <button id="vNam">男聲 NamMinh</button>
+      <span class="sub" id="voiceNote">南越口音 · HoaiMy 女聲</span>
+    </div>
+    <div class="row" id="speeds"><span class="sub">語速</span></div>
+    <div class="row">
+      <button id="play" class="big">▶ 播放</button>
+      <button id="stop">■ 停止</button>
+      <button id="repeat">↻ 重播</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:4px 0">口說發音檢測</h2>
+    <div class="sub">先聽一次，再按「開始唸」跟著唸輸入框的句子，唸完按停止，後端辨識後逐音節對照評分。逐音節比對，不是音素級評分；錄音只送去辨識、不保存。</div>
+    <div class="row">
+      <button id="rec" class="big">🎙 開始唸</button>
+      <label><button id="uploadBtn" type="button">⬆ 上傳錄音檔</button>
+      <input id="upload" type="file" accept="audio/*" hidden></label>
+    </div>
+    <div class="status" id="recStatus"></div>
+    <div class="score" id="score"></div>
+    <audio id="myAudio" controls hidden></audio>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:4px 0">旅遊日常 100 句</h2>
+    <div class="sub">依實用優先順序排列。點播放直接聽，點載入把句子放進輸入框逐詞練。</div>
+    <div class="row">
+      <select id="cat"><option value="">全部分類</option></select>
+      <input id="search" type="search" placeholder="搜尋越南語或中文（可不打聲調）" style="flex:1;min-width:180px">
+    </div>
+    <div id="phrases"></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let voice='hoaimy', speed=1, current=null, highlightTimer=null;
+const cache=new Map(); // key voice|text -> Promise<objectURL>
+const syllables=t=>t.trim().split(/\s+/).filter(Boolean);
+const stripTone=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+const norm=s=>s.toLowerCase().replace(/[.,!?;:"“”'()]/g,'').trim();
+
+function fetchAudio(text){
+  const key=voice+'|'+text;
+  if(!cache.has(key)){
+    cache.set(key, fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice})})
+      .then(async r=>{ if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.error||('HTTP '+r.status)); } return URL.createObjectURL(await r.blob()); })
+      .catch(e=>{ cache.delete(key); throw e; }));
+  }
+  return cache.get(key);
+}
+function setStatus(msg,err){ $('status').textContent=msg; $('status').className='status'+(err?' err':''); }
+
+let prefetchSeq=0;
+async function prefetch(){
+  const text=$('text').value.trim(); if(!text) return;
+  const seq=++prefetchSeq;
+  setStatus('準備語音中…');
+  try{
+    await fetchAudio(text);
+    if(seq!==prefetchSeq) return;
+    setStatus(`語音已備好，按播放秒播（${voice==='hoaimy'?'HoaiMy 女聲':'NamMinh 男聲'} · 南越口音）。`);
+    for(const s of syllables(text)){ if(seq!==prefetchSeq) return; fetchAudio(s.replace(/[.,!?]$/,'')).catch(()=>{}); }
+  }catch(e){ if(seq===prefetchSeq) setStatus(e.message,true); }
+}
+let debounce=null;
+function onText(){ renderSyllables(); clearTimeout(debounce); debounce=setTimeout(prefetch,600); }
+
+function renderSyllables(){
+  const box=$('syllables'); box.innerHTML='';
+  syllables($('text').value).forEach(s=>{
+    const b=document.createElement('button'); b.className='syl'; b.textContent=s;
+    b.onclick=()=>playText(s.replace(/[.,!?]$/,''));
+    box.appendChild(b);
+  });
+}
+async function playText(text){
+  stopAudio();
+  setStatus('生成語音中…');
+  try{
+    const url=await fetchAudio(text);
+    const a=new Audio(url); a.playbackRate=speed; a.preservesPitch=true; current=a;
+    const syls=[...document.querySelectorAll('.syl')];
+    a.onloadedmetadata=()=>{
+      if(text===$('text').value.trim() && syls.length){
+        const step=(a.duration/speed)/syls.length*1000; let i=0;
+        const tick=()=>{ syls.forEach((el,j)=>el.classList.toggle('playing',j===i)); i++; if(i<syls.length) highlightTimer=setTimeout(tick,step); };
+        tick();
+      }
+    };
+    a.onended=()=>{ syls.forEach(el=>el.classList.remove('playing')); setStatus('播放完成。'); };
+    await a.play(); setStatus('播放中…');
+  }catch(e){ setStatus(e.message,true); }
+}
+function stopAudio(){ if(current){current.pause();current=null;} clearTimeout(highlightTimer); document.querySelectorAll('.syl').forEach(el=>el.classList.remove('playing')); }
+
+$('play').onclick=()=>playText($('text').value.trim());
+$('repeat').onclick=()=>playText($('text').value.trim());
+$('stop').onclick=()=>{stopAudio();setStatus('已停止。');};
+$('text').addEventListener('input',onText);
+function setVoice(v){ voice=v; $('vHoai').classList.toggle('on',v==='hoaimy'); $('vNam').classList.toggle('on',v==='namminh');
+  $('voiceNote').textContent='南越口音 · '+(v==='hoaimy'?'HoaiMy 女聲':'NamMinh 男聲'); prefetch(); }
+$('vHoai').onclick=()=>setVoice('hoaimy'); $('vNam').onclick=()=>setVoice('namminh');
+[0.1,0.3,0.5,1,1.5,2].forEach(s=>{
+  const b=document.createElement('button'); b.textContent=s+'×'; if(s===1)b.className='on';
+  b.onclick=()=>{speed=s;[...$('speeds').querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on'); if(current)current.playbackRate=s;};
+  $('speeds').appendChild(b);
+});
+
+// ---- speaking test ----
+let recorder=null, recChunks=[];
+function setRec(msg,err){ $('recStatus').textContent=msg; $('recStatus').className='status'+(err?' err':''); }
+$('rec').onclick=async()=>{
+  if(recorder && recorder.state==='recording'){ recorder.stop(); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[]; recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>recChunks.push(e.data);
+    recorder.onstop=async()=>{ stream.getTracks().forEach(t=>t.stop()); $('rec').textContent='🎙 開始唸';
+      const blob=new Blob(recChunks,{type:recorder.mimeType}); showMine(blob); await recognize(blob); };
+    recorder.start(); $('rec').textContent='■ 停止並評分'; setRec('錄音中…唸完按停止。');
+  }catch(e){ setRec('麥克風權限被擋住了。請在瀏覽器網址列允許麥克風，或改用「上傳錄音檔」。',true); }
+};
+$('uploadBtn').onclick=()=>$('upload').click();
+$('upload').onchange=async e=>{ const f=e.target.files[0]; if(f){ showMine(f); await recognize(f); } };
+function showMine(blob){ const a=$('myAudio'); a.src=URL.createObjectURL(blob); a.hidden=false; }
+
+async function toPcm16k(blob){
+  const buf=await blob.arrayBuffer();
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const decoded=await ctx.decodeAudioData(buf);
+  const len=Math.ceil(decoded.duration*16000);
+  const off=new OfflineAudioContext(1,len,16000);
+  const src=off.createBufferSource(); src.buffer=decoded; src.connect(off.destination); src.start();
+  const rendered=await off.startRendering();
+  const ch=rendered.getChannelData(0);
+  const pcm=new Int16Array(ch.length);
+  for(let i=0;i<ch.length;i++) pcm[i]=Math.max(-32768,Math.min(32767,Math.round(ch[i]*32767)));
+  return pcm.buffer;
+}
+async function recognize(blob){
+  setRec('辨識中…'); $('score').innerHTML='';
+  try{
+    const pcm=await toPcm16k(blob);
+    const r=await fetch('/api/stt',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:pcm});
+    const j=await r.json();
+    if(!j.transcript){ setRec(j.error||'沒有辨識到聲音，請再唸一次。',true); return; }
+    score(j.transcript, j.confidence);
+  }catch(e){ setRec('辨識失敗：'+e.message,true); }
+}
+function score(heard,conf){
+  const target=syllables($('text').value).map(norm);
+  const got=syllables(heard).map(norm);
+  let ok=0;
+  const html=target.map((t,i)=>{
+    const g=got[i]||'';
+    let cls='bad'; if(g===t){cls='ok';ok++;} else if(stripTone(g)===stripTone(t)){cls='near';ok+=0.5;}
+    return `<span class="${cls}">${t}${g&&g!==t?' → '+g:''}</span>`;
+  }).join('');
+  const pct=target.length?Math.round(ok/target.length*100):0;
+  $('score').innerHTML=html;
+  setRec(`辨識結果：「${heard}」${conf?`（信心 ${Math.round(conf*100)}%）`:''}　逐音節得分 ${pct} 分。綠=正確，黃=聲調或拼寫接近，紅=不同。`);
+}
+
+// ---- travel phrases ----
+let phrases=[];
+async function loadPhrases(){
+  phrases=await (await fetch('/travel.json')).json();
+  [...new Set(phrases.map(p=>p.category))].forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('cat').appendChild(o);});
+  renderPhrases();
+}
+function renderPhrases(){
+  const cat=$('cat').value, q=stripTone($('search').value.toLowerCase());
+  const list=phrases.filter(p=>(!cat||p.category===cat)&&(!q||stripTone(p.vietnamese.toLowerCase()).includes(q)||p.chinese.includes($('search').value)));
+  $('phrases').innerHTML=list.map(p=>`<div class="phrase"><div class="grow"><div class="vi">${p.rank}. ${p.vietnamese}</div><div class="zh">${p.chinese} · ${p.category}</div></div>
+    <button data-play="${p.rank}">▶ 播放</button><button data-load="${p.rank}">載入</button></div>`).join('')||'<div class="sub" style="padding:12px 0">沒有符合的句子。</div>';
+  $('phrases').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playText(phrases.find(p=>p.rank==b.dataset.play).vietnamese));
+  $('phrases').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{ $('text').value=phrases.find(p=>p.rank==b.dataset.load).vietnamese; onText(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+$('cat').onchange=renderPhrases; $('search').oninput=renderPhrases;
+
+renderSyllables(); prefetch(); loadPhrases();
+</script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+[
+  {
+    "rank": 1,
+    "category": "禮貌招呼",
+    "vietnamese": "Xin chào!",
+    "chinese": "你好！"
+  },
+  {
+    "rank": 2,
+    "category": "禮貌招呼",
+    "vietnamese": "Chào bạn, bạn khỏe không?",
+    "chinese": "你好，你好嗎？"
+  },
+  {
+    "rank": 3,
+    "category": "禮貌招呼",
+    "vietnamese": "Dạ, em khỏe, cảm ơn anh.",
+    "chinese": "我很好，謝謝你。"
+  },
+  {
+    "rank": 4,
+    "category": "禮貌招呼",
+    "vietnamese": "Cảm ơn bạn nhiều nha.",
+    "chinese": "非常謝謝你喔。"
+  },
+  {
+    "rank": 5,
+    "category": "禮貌招呼",
+    "vietnamese": "Không có chi.",
+    "chinese": "不客氣。"
+  },
+  {
+    "rank": 6,
+    "category": "禮貌招呼",
+    "vietnamese": "Xin lỗi bạn.",
+    "chinese": "不好意思／對不起。"
+  },
+  {
+    "rank": 7,
+    "category": "禮貌招呼",
+    "vietnamese": "Không sao đâu.",
+    "chinese": "沒關係。"
+  },
+  {
+    "rank": 8,
+    "category": "禮貌招呼",
+    "vietnamese": "Cho tôi hỏi một chút được không?",
+    "chinese": "我可以問一下嗎？"
+  },
+  {
+    "rank": 9,
+    "category": "禮貌招呼",
+    "vietnamese": "Bạn tên là gì vậy?",
+    "chinese": "你叫什麼名字？"
+  },
+  {
+    "rank": 10,
+    "category": "禮貌招呼",
+    "vietnamese": "Tôi là người Đài Loan.",
+    "chinese": "我是台灣人。"
+  },
+  {
+    "rank": 11,
+    "category": "基本溝通",
+    "vietnamese": "Tôi không hiểu.",
+    "chinese": "我聽不懂。"
+  },
+  {
+    "rank": 12,
+    "category": "基本溝通",
+    "vietnamese": "Bạn nói chậm lại một chút được không?",
+    "chinese": "你可以說慢一點嗎？"
+  },
+  {
+    "rank": 13,
+    "category": "基本溝通",
+    "vietnamese": "Bạn nói lại lần nữa được không?",
+    "chinese": "你可以再說一次嗎？"
+  },
+  {
+    "rank": 14,
+    "category": "基本溝通",
+    "vietnamese": "Bạn có nói tiếng Anh không?",
+    "chinese": "你會說英文嗎？"
+  },
+  {
+    "rank": 15,
+    "category": "基本溝通",
+    "vietnamese": "Tôi chỉ nói được một chút tiếng Việt thôi.",
+    "chinese": "我只會說一點點越南語。"
+  },
+  {
+    "rank": 16,
+    "category": "基本溝通",
+    "vietnamese": "Cái này tiếng Việt gọi là gì vậy?",
+    "chinese": "這個用越南語怎麼說？"
+  },
+  {
+    "rank": 17,
+    "category": "基本溝通",
+    "vietnamese": "Đúng rồi.",
+    "chinese": "對，沒錯。"
+  },
+  {
+    "rank": 18,
+    "category": "基本溝通",
+    "vietnamese": "Không phải vậy đâu.",
+    "chinese": "不是那樣的。"
+  },
+  {
+    "rank": 19,
+    "category": "基本溝通",
+    "vietnamese": "Tôi đồng ý.",
+    "chinese": "我同意。"
+  },
+  {
+    "rank": 20,
+    "category": "基本溝通",
+    "vietnamese": "Để tôi suy nghĩ một chút nha.",
+    "chinese": "讓我想一下喔。"
+  },
+  {
+    "rank": 21,
+    "category": "問路與交通",
+    "vietnamese": "Nhà vệ sinh ở đâu vậy bạn?",
+    "chinese": "請問洗手間在哪裡？"
+  },
+  {
+    "rank": 22,
+    "category": "問路與交通",
+    "vietnamese": "Chỗ này đi đường nào vậy?",
+    "chinese": "這個地方要怎麼走？"
+  },
+  {
+    "rank": 23,
+    "category": "問路與交通",
+    "vietnamese": "Đi thẳng rồi quẹo phải.",
+    "chinese": "直走然後右轉。"
+  },
+  {
+    "rank": 24,
+    "category": "問路與交通",
+    "vietnamese": "Đi thẳng rồi quẹo trái.",
+    "chinese": "直走然後左轉。"
+  },
+  {
+    "rank": 25,
+    "category": "問路與交通",
+    "vietnamese": "Từ đây tới đó xa không?",
+    "chinese": "從這裡到那裡遠嗎？"
+  },
+  {
+    "rank": 26,
+    "category": "問路與交通",
+    "vietnamese": "Đi bộ tới đó được không?",
+    "chinese": "可以走路到那裡嗎？"
+  },
+  {
+    "rank": 27,
+    "category": "問路與交通",
+    "vietnamese": "Cho tôi tới địa chỉ này nha.",
+    "chinese": "請載我到這個地址。"
+  },
+  {
+    "rank": 28,
+    "category": "問路與交通",
+    "vietnamese": "Dừng ở đây giúp tôi.",
+    "chinese": "請在這裡停車。"
+  },
+  {
+    "rank": 29,
+    "category": "問路與交通",
+    "vietnamese": "Đi chậm lại một chút nha anh.",
+    "chinese": "請開慢一點。"
+  },
+  {
+    "rank": 30,
+    "category": "問路與交通",
+    "vietnamese": "Bao lâu nữa thì tới vậy?",
+    "chinese": "還要多久才到？"
+  },
+  {
+    "rank": 31,
+    "category": "問路與交通",
+    "vietnamese": "Sân bay ở hướng nào vậy?",
+    "chinese": "機場在哪個方向？"
+  },
+  {
+    "rank": 32,
+    "category": "問路與交通",
+    "vietnamese": "Bến xe buýt gần nhất ở đâu?",
+    "chinese": "最近的公車站在哪裡？"
+  },
+  {
+    "rank": 33,
+    "category": "問路與交通",
+    "vietnamese": "Xe này có đi tới trung tâm không?",
+    "chinese": "這班車有到市中心嗎？"
+  },
+  {
+    "rank": 34,
+    "category": "問路與交通",
+    "vietnamese": "Cho tôi xuống ở trạm kế tiếp nha.",
+    "chinese": "請讓我在下一站下車。"
+  },
+  {
+    "rank": 35,
+    "category": "問路與交通",
+    "vietnamese": "Tôi bị lạc đường rồi.",
+    "chinese": "我迷路了。"
+  },
+  {
+    "rank": 36,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi xem menu với.",
+    "chinese": "請給我看菜單。"
+  },
+  {
+    "rank": 37,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Món nào ngon nhất ở đây vậy?",
+    "chinese": "這裡什麼最好吃？"
+  },
+  {
+    "rank": 38,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi một phần phở bò nha.",
+    "chinese": "給我一份牛肉河粉。"
+  },
+  {
+    "rank": 39,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi một ly cà phê sữa đá, ít đường nha.",
+    "chinese": "給我一杯冰煉乳咖啡，少糖。"
+  },
+  {
+    "rank": 40,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Ít cay thôi nha.",
+    "chinese": "少辣就好喔。"
+  },
+  {
+    "rank": 41,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Không cay được không?",
+    "chinese": "可以不要辣嗎？"
+  },
+  {
+    "rank": 42,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Tôi không ăn thịt heo.",
+    "chinese": "我不吃豬肉。"
+  },
+  {
+    "rank": 43,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi thêm đá với.",
+    "chinese": "請再給我一些冰塊。"
+  },
+  {
+    "rank": 44,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi một chai nước suối.",
+    "chinese": "給我一瓶礦泉水。"
+  },
+  {
+    "rank": 45,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Ngon quá trời luôn!",
+    "chinese": "好吃得不得了！"
+  },
+  {
+    "rank": 46,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Cho tôi cái muỗng với.",
+    "chinese": "請給我一支湯匙。"
+  },
+  {
+    "rank": 47,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Ăn ở đây hay mang đi vậy?",
+    "chinese": "在這裡吃還是外帶？"
+  },
+  {
+    "rank": 48,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Mang đi giúp tôi nha.",
+    "chinese": "幫我外帶喔。"
+  },
+  {
+    "rank": 49,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Tính tiền giúp tôi với.",
+    "chinese": "幫我結帳。"
+  },
+  {
+    "rank": 50,
+    "category": "餐廳與咖啡",
+    "vietnamese": "Tôi no rồi, cảm ơn bạn.",
+    "chinese": "我吃飽了，謝謝你。"
+  },
+  {
+    "rank": 51,
+    "category": "購物與殺價",
+    "vietnamese": "Cái này bao nhiêu tiền vậy?",
+    "chinese": "這個多少錢？"
+  },
+  {
+    "rank": 52,
+    "category": "購物與殺價",
+    "vietnamese": "Mắc quá, bớt một chút được không?",
+    "chinese": "太貴了，可以便宜一點嗎？"
+  },
+  {
+    "rank": 53,
+    "category": "購物與殺價",
+    "vietnamese": "Giá cuối cùng là bao nhiêu?",
+    "chinese": "最後的價格是多少？"
+  },
+  {
+    "rank": 54,
+    "category": "購物與殺價",
+    "vietnamese": "Tôi lấy cái này.",
+    "chinese": "我要這個。"
+  },
+  {
+    "rank": 55,
+    "category": "購物與殺價",
+    "vietnamese": "Có màu khác không bạn?",
+    "chinese": "有其他顏色嗎？"
+  },
+  {
+    "rank": 56,
+    "category": "購物與殺價",
+    "vietnamese": "Có size lớn hơn không?",
+    "chinese": "有大一點的尺寸嗎？"
+  },
+  {
+    "rank": 57,
+    "category": "購物與殺價",
+    "vietnamese": "Tôi chỉ coi thôi, cảm ơn bạn.",
+    "chinese": "我只是看看，謝謝你。"
+  },
+  {
+    "rank": 58,
+    "category": "購物與殺價",
+    "vietnamese": "Chợ gần nhất ở đâu vậy?",
+    "chinese": "最近的市場在哪裡？"
+  },
+  {
+    "rank": 59,
+    "category": "購物與殺價",
+    "vietnamese": "Cho tôi một cái túi với.",
+    "chinese": "請給我一個袋子。"
+  },
+  {
+    "rank": 60,
+    "category": "購物與殺價",
+    "vietnamese": "Cái này làm bằng tay hả bạn?",
+    "chinese": "這個是手工做的嗎？"
+  },
+  {
+    "rank": 61,
+    "category": "住宿",
+    "vietnamese": "Tôi có đặt phòng trước rồi.",
+    "chinese": "我已經預訂房間了。"
+  },
+  {
+    "rank": 62,
+    "category": "住宿",
+    "vietnamese": "Phòng của tôi ở tầng mấy vậy?",
+    "chinese": "我的房間在幾樓？"
+  },
+  {
+    "rank": 63,
+    "category": "住宿",
+    "vietnamese": "Mấy giờ thì trả phòng vậy?",
+    "chinese": "幾點要退房？"
+  },
+  {
+    "rank": 64,
+    "category": "住宿",
+    "vietnamese": "Tôi muốn ở thêm một đêm nữa.",
+    "chinese": "我想再多住一晚。"
+  },
+  {
+    "rank": 65,
+    "category": "住宿",
+    "vietnamese": "Wi-Fi ở đây mật khẩu là gì vậy?",
+    "chinese": "這裡的 Wi-Fi 密碼是什麼？"
+  },
+  {
+    "rank": 66,
+    "category": "住宿",
+    "vietnamese": "Máy lạnh trong phòng không lạnh.",
+    "chinese": "房間的冷氣不冷。"
+  },
+  {
+    "rank": 67,
+    "category": "住宿",
+    "vietnamese": "Cho tôi thêm một cái khăn với.",
+    "chinese": "請再給我一條毛巾。"
+  },
+  {
+    "rank": 68,
+    "category": "住宿",
+    "vietnamese": "Bữa sáng bắt đầu lúc mấy giờ?",
+    "chinese": "早餐幾點開始？"
+  },
+  {
+    "rank": 69,
+    "category": "住宿",
+    "vietnamese": "Tôi gửi hành lý ở đây được không?",
+    "chinese": "我可以把行李寄放在這裡嗎？"
+  },
+  {
+    "rank": 70,
+    "category": "住宿",
+    "vietnamese": "Gọi taxi giúp tôi được không?",
+    "chinese": "可以幫我叫計程車嗎？"
+  },
+  {
+    "rank": 71,
+    "category": "錢與付款",
+    "vietnamese": "Tôi trả bằng thẻ được không?",
+    "chinese": "我可以刷卡嗎？"
+  },
+  {
+    "rank": 72,
+    "category": "錢與付款",
+    "vietnamese": "Ở đây chỉ nhận tiền mặt thôi hả?",
+    "chinese": "這裡只收現金嗎？"
+  },
+  {
+    "rank": 73,
+    "category": "錢與付款",
+    "vietnamese": "Máy ATM gần nhất ở đâu vậy?",
+    "chinese": "最近的 ATM 在哪裡？"
+  },
+  {
+    "rank": 74,
+    "category": "錢與付款",
+    "vietnamese": "Tôi muốn đổi tiền Đài Loan sang tiền Việt.",
+    "chinese": "我想把台幣換成越南盾。"
+  },
+  {
+    "rank": 75,
+    "category": "錢與付款",
+    "vietnamese": "Bạn thối tiền chưa vậy?",
+    "chinese": "你找錢了嗎？"
+  },
+  {
+    "rank": 76,
+    "category": "景點與拍照",
+    "vietnamese": "Chỗ này đẹp quá!",
+    "chinese": "這個地方好漂亮！"
+  },
+  {
+    "rank": 77,
+    "category": "景點與拍照",
+    "vietnamese": "Tôi chụp hình ở đây được không?",
+    "chinese": "我可以在這裡拍照嗎？"
+  },
+  {
+    "rank": 78,
+    "category": "景點與拍照",
+    "vietnamese": "Chụp giúp tôi một tấm hình được không?",
+    "chinese": "可以幫我拍一張照嗎？"
+  },
+  {
+    "rank": 79,
+    "category": "景點與拍照",
+    "vietnamese": "Vé vào cổng bao nhiêu tiền vậy?",
+    "chinese": "門票多少錢？"
+  },
+  {
+    "rank": 80,
+    "category": "景點與拍照",
+    "vietnamese": "Mấy giờ thì đóng cửa vậy?",
+    "chinese": "幾點關門？"
+  },
+  {
+    "rank": 81,
+    "category": "景點與拍照",
+    "vietnamese": "Ở đây có hướng dẫn viên không?",
+    "chinese": "這裡有導遊嗎？"
+  },
+  {
+    "rank": 82,
+    "category": "景點與拍照",
+    "vietnamese": "Ngày mai trời có mưa không?",
+    "chinese": "明天會下雨嗎？"
+  },
+  {
+    "rank": 83,
+    "category": "景點與拍照",
+    "vietnamese": "Hôm nay nóng quá trời.",
+    "chinese": "今天熱得不得了。"
+  },
+  {
+    "rank": 84,
+    "category": "景點與拍照",
+    "vietnamese": "Hoàng hôn ở đây đẹp lắm.",
+    "chinese": "這裡的夕陽很美。"
+  },
+  {
+    "rank": 85,
+    "category": "景點與拍照",
+    "vietnamese": "Tôi muốn đi dạo một chút.",
+    "chinese": "我想散步一下。"
+  },
+  {
+    "rank": 86,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi thấy không khỏe.",
+    "chinese": "我覺得不舒服。"
+  },
+  {
+    "rank": 87,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi bị đau bụng.",
+    "chinese": "我肚子痛。"
+  },
+  {
+    "rank": 88,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi bị đau đầu.",
+    "chinese": "我頭痛。"
+  },
+  {
+    "rank": 89,
+    "category": "身體與緊急",
+    "vietnamese": "Nhà thuốc gần nhất ở đâu vậy?",
+    "chinese": "最近的藥局在哪裡？"
+  },
+  {
+    "rank": 90,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi cần đi bệnh viện.",
+    "chinese": "我需要去醫院。"
+  },
+  {
+    "rank": 91,
+    "category": "身體與緊急",
+    "vietnamese": "Cứu tôi với!",
+    "chinese": "救命啊！"
+  },
+  {
+    "rank": 92,
+    "category": "身體與緊急",
+    "vietnamese": "Gọi cảnh sát giúp tôi với.",
+    "chinese": "請幫我報警。"
+  },
+  {
+    "rank": 93,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi làm mất hộ chiếu rồi.",
+    "chinese": "我的護照弄丟了。"
+  },
+  {
+    "rank": 94,
+    "category": "身體與緊急",
+    "vietnamese": "Tôi làm mất điện thoại rồi.",
+    "chinese": "我的手機弄丟了。"
+  },
+  {
+    "rank": 95,
+    "category": "身體與緊急",
+    "vietnamese": "Cẩn thận nha bạn!",
+    "chinese": "小心喔！"
+  },
+  {
+    "rank": 96,
+    "category": "道別與聊天",
+    "vietnamese": "Hôm nay vui lắm, cảm ơn bạn.",
+    "chinese": "今天很開心，謝謝你。"
+  },
+  {
+    "rank": 97,
+    "category": "道別與聊天",
+    "vietnamese": "Hẹn gặp lại nha!",
+    "chinese": "再見喔！"
+  },
+  {
+    "rank": 98,
+    "category": "道別與聊天",
+    "vietnamese": "Chúc bạn một ngày tốt lành.",
+    "chinese": "祝你有美好的一天。"
+  },
+  {
+    "rank": 99,
+    "category": "道別與聊天",
+    "vietnamese": "Tôi sẽ quay lại Việt Nam nữa.",
+    "chinese": "我還會再來越南的。"
+  },
+  {
+    "rank": 100,
+    "category": "道別與聊天",
+    "vietnamese": "Việt Nam đẹp lắm, tôi thích lắm luôn.",
+    "chinese": "越南很美，我非常喜歡。"
+  }
+]
